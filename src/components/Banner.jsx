@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import WorkanaLogo from "../assets/images/workana-logo.webp";
 import LogicalisLogo from "../assets/images/logicalis-logo.webp"
@@ -15,20 +14,6 @@ const images = [
 ];
 
 export default function Banner() {
-    const [numImages, setNumImages] = useState(4);
-
-  useEffect(() => {
-    const updateImages = () => {
-      if (window.innerWidth < 640) setNumImages(2);
-      else if (window.innerWidth < 1024) setNumImages(3);
-      else setNumImages(4);
-    };
-
-    updateImages();
-    window.addEventListener("resize", updateImages);
-    return () => window.removeEventListener("resize", updateImages);
-  }, []);
-
   return (
   <section className="overflow-hidden py-22">
     <div className="text-center mb-22">

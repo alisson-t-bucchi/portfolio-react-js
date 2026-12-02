@@ -1,4 +1,7 @@
 import { motion } from "motion/react"
+import { ArrowUpRight, Github } from "lucide-react"
+import { useState } from "react"
+import { Reveal, RevealItem } from "./Reveal"
 
 import ComingSoon from "../assets/images/coming-soon.webp"
 //
@@ -12,72 +15,55 @@ import AIChefDeCuisineVideo from "../assets/videos/ai-chef-de-cuisine.mp4"
 import DashboardPowerBI_1 from "../assets/images/DashboardPowerBI-1.png"
 import DashboardPowerrBI_1Video from "../assets/videos/power-bi-dashboards.mp4"
 //
-import OrangeHRM from "../assets/images/orange-hrm.webp"    
 import BugBank from "../assets/images/bug-bank.webp"
 import BrowserStackDemo from "../assets/images/browser-stack-demo.webp"
-import AutomationPractice from "../assets/images/automation-practice.webp"
 
 //import icons//
 import JavaScriptIcon from "../assets/icons/javascript-original.svg"
 import PlaywrightIcon from "../assets/icons/playwright-original.svg"
-import SeleniumIcon from "../assets/icons/selenium-original.svg"
 import PythonIcon from "../assets/icons/python-original.svg"
-import CucumberIcon from "../assets/icons/cucumber-plain.svg"
-import JunitIcon from "../assets/icons/junit-original-wordmark.svg"
 import AllureIcon from "../assets/icons/allure-framework.svg"
-import JavaIcon from "../assets/icons/java-original.svg"
-import PytestIcon from "../assets/icons/pytest-original-wordmark.svg"
 import CypressIcon from "../assets/icons/cypressio-original.svg"
 import K6Icon from "../assets/icons/k6-original.svg"
 import ScikitlearnIcon from "../assets/icons/scikitlearn-original.svg"
 import StreamlitIcon from "../assets/icons/streamlit-original-wordmark.svg"
 import PandasIcon from "../assets/icons/pandas-original-wordmark.svg"
 import CohereIcon from "../assets/icons/cohere-color.svg"
-import ReactIcon from "../assets/icons/react-icon.svg"
-import NodeIcon from "../assets/icons/node-js-icon.svg"
-import TailwindcssIcon from "../assets/icons/tailwindcss-icon.svg"
 import MySQLIcon from "../assets/icons/mysql-original-wordmark.svg"
-import FirebaseIcon from "../assets/icons/firebase-original-wordmark.svg"
-import PrismaIcon from "../assets/icons/prisma-original-wordmark.svg"
 import PowerBIIcon from "../assets/icons/power-bi-icon.svg"
 import GitHubActionsIcon from "../assets/icons/githubactions-original.svg"
 import MochaReportIcon from "../assets/icons/mocha-original.svg"
 import RobotFrameworkIcon from "../assets/icons/robotframework-original.svg"
-import JenkinsIcon from "../assets/icons/jenkins-original.svg"
-import JMeterIcon from "../assets/icons/jmeter-original.svg"
 import GreatExpectationsIcon from "../assets/icons/gx-logo.svg"
 
 
 const containerVariants = {
-    offscreen: {
+    hidden: {
       opacity: 0,
-      y: 50,
+      y: 24,
     },
-    onscreen: {
+    visible: {
       opacity: 1,
       y: 0,
       transition: {
-        staggerChildren: 0.2, //Delay entre os filhos
-        type: "spring",
-        bounce: 0.4,
-        duration: 0.8,
+        staggerChildren: 0.13,
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   }
 
 const cardVariants = {
-    offscreen: {
-        opacity: 0,   
-        y: 200, 
+    hidden: {
+        opacity: 0,
+        y: 22,
     },
-    onscreen: {
-        opacity: 1, 
+    visible: {
+        opacity: 1,
         y: 0,
-        rotate: 0,
         transition: {
-            type: "spring",
-            bounce: 0.4,
-            duration: 0.8,
+            duration: 0.5,
+            ease: [0.22, 1, 0.36, 1],
         },
     },
 }
@@ -268,180 +254,99 @@ const iaProjects = [
     }, 
 ];
 
-const CardsItems = ({ image, title, description, icons, video, code }) => {
-  if (!description) return null;
+const featuredProjects = [
+  { ...qaProjects[0], category: "Quality Engineering" },
+  { ...dataQualityProjects[0], category: "Data Engineering" },
+  { ...iaProjects[2], category: "Analytics" },
+  { ...qaProjects[2], category: "Quality Engineering" },
+]
 
-  const { summary, highlights, results } = description;
+const projectCategories = [
+  { label: "Featured", projects: featuredProjects },
+  { label: "Quality Engineering", projects: qaProjects.map((project) => ({ ...project, category: "Quality Engineering" })) },
+  { label: "Data Engineering", projects: dataQualityProjects.map((project) => ({ ...project, category: "Data Engineering" })) },
+  { label: "AI & Analytics", projects: iaProjects.map((project) => ({ ...project, category: "AI & Analytics" })) },
+]
 
-  return (
-    <div className="bg-white/15 border border-white/10 rounded-2xl p-5 backdrop-blur-mdhover:scale-[1.02] transition duration-300">
-      <img
-        src={image} 
-        alt={title} 
-        className="rounded-md w-full h-48 object-cover"
-      />
-      <h4 className="mt-4 text-lg font-semibold text-white leading-snug">
-        {title}
-      </h4>
-      <p className="text-gray-300 text-sm mt-2">
-        {description}
-      </p>
-      {highlights && (
-        <ul className="text-gray-400 text-xs mt-3 space-y-1">
-          {highlights.map((item, index) => (
-            <li key={index}>• {item}</li>
-          ))}
-        </ul>
-      )}
-      {results && (
-        <p className="text-gray-500 text-xs mt-3">
-          {results}
-        </p>
-      )}
-      {icons?.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-4">
-          {icons.map(({ icon, name }, idx) => (
-            <img
-              key={idx}
-              src={icon}
-              alt={name}
-              title={name}
-              className="w-8 h-8 opacity-80 hover:opacity-100 transition"
-            />
-          ))}
-        </div>
-      )}
-
-      {/* ACTIONS */}
-      <div className="flex gap-3 mt-5">
-        {video && (
-          <a
-            href={video}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded-lg transition">
-            Live
-          </a>
-        )}
-        {code && (
-          <a
-            href={code}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-white/20 hover:border-white/40  text-gray-300 text-sm px-4 py-2 rounded-lg transition">
-            Code
+const ProjectCard = ({ image, title, description, icons, code, video, category }) => (
+  <motion.article
+    whileHover={{ y: -5, scale: 1.01 }}
+    transition={{ duration: 0.2 }}
+    className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-sky-200/25 bg-gradient-to-b from-[#1b3554] via-[#162b46] to-[#12243d] shadow-[0_8px_24px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(125,211,252,0.12)] transition duration-300 hover:border-sky-200/60 hover:shadow-[0_12px_34px_rgba(0,105,220,0.24),inset_0_1px_0_rgba(125,211,252,0.2)]"
+  >
+    <div className="relative h-32 overflow-hidden border-b border-sky-300/15 sm:h-36">
+      <img src={image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      <span className="absolute left-3 top-2.5 rounded-full border border-emerald-200/50 bg-emerald-400 px-2.5 py-1 text-[10px] font-semibold text-emerald-950 shadow-[0_2px_12px_rgba(52,211,153,0.3)]">{category}</span>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a1729]/45 via-transparent to-white/[0.04]" />
+    </div>
+    <div className="flex flex-1 flex-col p-4 sm:p-[18px]">
+      <h3 className="text-sm font-semibold leading-5 text-slate-100">{title}</h3>
+      <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-300/90">{description.split("\n")[0]}</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {icons.slice(0, 4).map(({ name }) => <span key={name} className="rounded-full border border-blue-300/15 bg-blue-400/15 px-2.5 py-1 text-[10px] font-medium text-blue-100">{name}</span>)}
+      </div>
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        <a href={code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-md border border-sky-400/45 bg-slate-950/25 px-2.5 py-1.5 text-[10px] font-semibold text-slate-100 transition hover:border-sky-300 hover:bg-sky-400/10 hover:text-sky-100">
+          <Github size={13} /> View on GitHub <ArrowUpRight size={12} />
+        </a>
+        {video && video !== ComingSoon && (
+          <a href={video} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-md border border-sky-400/45 px-2.5 py-1.5 text-[10px] font-semibold text-sky-200 transition hover:border-sky-300 hover:bg-sky-400/10">
+            Watch Demo <ArrowUpRight size={12} />
           </a>
         )}
       </div>
     </div>
-  );
-};
+  </motion.article>
+)
 
-export default function Cards() {      
-    return(
-    <>
-        <section id="project" className="relative max-w-6xl mx-auto px-4 py-12  bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.3)]">
-        <h3 className="text-2xl md:text-3xl font-semibold text-center mb-6 text-white">Projects</h3>
-        <div className="mt-4 px-4 py-4 text-xl lg:text-justify space-y-2">
-            <p>
-                This portfolio presents selected projects across three core areas, focused on delivering reliable systems and data-driven solutions.
-            </p>
-            <ul className="list-none space-y-3 text-gray-300 leading-relaxed">
-              <li>
-                🧪 <strong>QA Engineering:</strong> Designing and implementing automated tests to ensure software quality, reliability, and performance across modern applications and systems.
-              </li>
-              <li>
-                📊 <strong>Data Quality & Engineering:</strong> Building data pipelines and transformation workflows using Python, SQL, databases, and modern data engineering tools.
-              </li>
-              <li>
-                🤖 <strong>AI & Machine Learning:</strong> Exploring and developing practical AI and machine learning solutions using data-driven approaches, Python, and modern ML technologies.
-              </li>
-            </ul>
-            <p>
-                Each project reflects a practical approach to solving real-world problems through technology, with a strong focus on quality, scalability, and continuous improvement.
-            </p>    
-        </div>
-        </section>
+export default function Cards() {
+  const [selectedCategory, setSelectedCategory] = useState("Featured")
+  const selectedProjects = projectCategories.find(({ label }) => label === selectedCategory)?.projects ?? featuredProjects
 
-        <section id="qa" className="shadow-lg rounded-lg p-4">
-            <h3 className="text-2xl font-black text-center mb-4 py-10">🧪 Quality Engineering</h3>
-            <motion.div
-            className="grid lg:grid-cols-3 lg:gap-6 md:grid-cols-2 md:gap-6 mb-4 sm:grid-cols-1 gap-6"
-            initial="offscreen"
-            whileInView="onscreen"
-            viewport={{ amount: 0.1, once: true }}
-            variants={containerVariants}
-            >
-                {qaProjects.map((project) => (
-                    <motion.div
-                    key={project.id}
-                    variants={cardVariants}
-                    >
-                    <CardsItems
-                    image={project.image}
-                    title={project.title}
-                    description={project.description}
-                    technologies={project.technologies}
-                    video={project.video}
-                    code={project.code}
-                    icons={project.icons} />
-                    </motion.div>
-                    ))} 
-            </motion.div>
-        </section>
-
-        <section id="data-quality" className="shadow-lg rounded-lg p-4">
-            <h3 className="text-2xl font-black text-center mb-4 py-10">🧩 Data Quality & Engineering</h3>
-            <motion.div
-            className="grid lg:grid-cols-3 lg:gap-6 md:grid-cols-2 md:gap-6 mb-4 sm:grid-cols-1 gap-6"
-            initial="offscreen"
-            whileInView="onscreen"
-            viewport={{ amount: 0.1, once: true }}
-            variants={containerVariants}
-            >
-                {dataQualityProjects.map((project) => (
-                    <motion.div
-                    key={project.id}
-                    variants={cardVariants} >
-                    <CardsItems
-                    image={project.image}
-                    title={project.title}
-                    description={project.description}
-                    video={project.video}
-                    code={project.code}
-                    icons={project.icons} />
-                </motion.div>
+  return (
+    <section id="projects" className="scroll-mt-24 border-b border-white/[0.07]">
+      <div className="mx-auto w-full max-w-[1800px] px-5 py-9 sm:px-8 sm:py-10 lg:px-10 lg:py-11 xl:px-12 xl:py-12">
+        <div className="grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-10">
+          <div>
+            <Reveal>
+              <RevealItem>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Selected work</p>
+              <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-slate-100 xl:text-3xl">Featured <span className="text-sky-400">Projects</span></h2>
+              <p className="mt-3 text-sm leading-6 text-slate-400">Real-world projects that demonstrate my skills in data engineering and quality.</p>
+              </RevealItem>
+              <RevealItem className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+                {projectCategories.map(({ label }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={selectedCategory === label}
+                    onClick={() => setSelectedCategory(label)}
+                    className={`rounded-full border px-3.5 py-1.5 text-[11px] transition sm:px-4 sm:py-2 sm:text-xs ${selectedCategory === label ? "border-sky-400/50 bg-sky-400/10 text-sky-200" : "border-white/10 text-slate-400 hover:border-white/25 hover:text-slate-200"}`}
+                  >
+                    {label}
+                  </button>
                 ))}
-            </motion.div>
-        </section>
-
-        <section id="ai-dataviz" className="shadow-lg rounded-lg p-4">
-            <h3 className="text-2xl font-black text-center mb-4 py-10">🧠 AI & Machine Learning 📊</h3>
-            <motion.div
-            className="grid lg:grid-cols-3 lg:gap-6 md:grid-cols-2 md:gap-6 mb-4 sm:grid-cols-1 gap-6"
-            initial="offscreen"
-            whileInView="onscreen"
+              </RevealItem>
+            </Reveal>
+          </div>
+          <motion.div
+            key={selectedCategory}
+            className={selectedCategory === "Featured"
+              ? "grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+              : "grid gap-3 sm:grid-cols-2 xl:flex xl:overflow-x-auto xl:pb-2"}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ amount: 0.1, once: true }}
             variants={containerVariants}
-            >
-                {iaProjects.map((project) => (
-                      <motion.div
-                      key={project.id}
-                      variants={cardVariants}
-                      >
-                      <CardsItems
-                      image={project.image}
-                      title={project.title}
-                      description={project.description}
-                      technologies={project.technologies}
-                      video={project.video}
-                      code={project.code}
-                      icons={project.icons} />
-                      </motion.div>
-                    ))}
-            </motion.div>
-        </section>
-    </>
-    )
+          >
+            {selectedProjects.map((project) => (
+              <motion.div key={`${selectedCategory}-${project.id}-${project.title}`} variants={cardVariants} className={selectedCategory === "Featured" ? "" : "xl:min-w-[240px] xl:flex-1"}>
+                <ProjectCard {...project} />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
 }
-export {qaProjects, dataQualityProjects, iaProjects}

@@ -1,83 +1,87 @@
+import { useState } from "react"
+import { ArrowUpRight, Github, Linkedin, Mail, Menu, X } from "lucide-react"
 import { SpeedInsights } from "@vercel/speed-insights/react"
-import { useState, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faEnvelopeOpenText } from "@fortawesome/free-solid-svg-icons";
-import { faInstagram, faGithub, faLinkedinIn, faSpotify } from "@fortawesome/free-brands-svg-icons";
-import ScrollDinamicIndicator from "../components/ScrollDinamicIndicator";
+
+const navigation = [
+  ["About", "#about"],
+  ["Experience", "#experience"],
+  ["Projects", "#projects"],
+  ["Skills", "#skills"],
+  ["Certifications", "#certifications"],
+  ["Contact", "#contact"],
+]
 
 export default function Layout({ children }) {
-    const [menuVisible, setMenuVisible] = useState(false);
-    const [projectsOpen, setProjectsOpen] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false)
 
-    const toggleMenu = () => {
-        setMenuVisible(!menuVisible);
-        setProjectsOpen(false);
-    };
+  const closeMenu = () => setMenuVisible(false)
 
-    const toggleProjects = () => {
-        setProjectsOpen(!projectsOpen);
-    };
+  return (
+    <div className="min-h-screen overflow-hidden">
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#050f1e]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1800px] items-center justify-between px-5 sm:px-8 lg:px-10 xl:px-12">
+          <a href="#home" onClick={closeMenu} className="flex items-center gap-3">
+            <span className="text-2xl font-bold tracking-[-0.1em] text-sky-400">AB</span>
+            <span className="hidden text-sm font-semibold text-slate-200 sm:block">Alisson T. Bucchi</span>
+          </a>
 
-    return (
-        <>
-            <nav className="fixed top-0 left-0 w-full z-50 bg-slate-900/70 backdrop-blur-md border-b border-white/10">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-4 flex justify-between items-center">
-                    <div className="flex items-baseline gap-3">
-                        <h1 className="text-2xl md:text-3xl font-bold text-white">
-                            Alisson
-                        </h1>
-                        <span className="text-white/30">|</span>
-                        <span className="hidden sm:block text-sm text-blue-400 font-medium">
-                            QA & Data Smart Solutions
-                        </span>
-                    </div>
-                    <div className="lg:hidden" >
-                        <FontAwesomeIcon icon={faBars} size="2x" onClick={toggleMenu} />
-                    </div>
+          <button
+            type="button"
+            className="rounded-lg p-2 text-slate-200 hover:bg-white/10 lg:hidden"
+            aria-label={menuVisible ? "Close menu" : "Open menu"}
+            aria-expanded={menuVisible}
+            onClick={() => setMenuVisible((visible) => !visible)}
+          >
+            {menuVisible ? <X size={21} /> : <Menu size={21} />}
+          </button>
 
-                    <div className={`${menuVisible ? "flex" : "hidden"} lg:flex flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8 font-bold text-lg sm:text-xl lg:text-2xl absolute lg:static top-16 left-1/2 -translate-x-1/2 lg:translate-x-0 w-auto lg:w-auto lg:bg-transparent shadow-lg lg:shadow-none p-3 lg:p-0 whitespace-nowrap`}>
-                        <a href="#about" className="hover:text-blue-600 transition-colors duration-300 transform hover:scale-110">About</a>
-                        <div className="relative group">
-                            <button className="hover:text-blue-600 transition-colors duration-300 transform hover:scale-110" onClick={toggleProjects}>Projects</button>
-                            <div className={`${projectsOpen ? "block" : "hidden"} lg:group-hover:block absolute z-10 mt-2 bg-white rounded-md shadow-lg p-0.5 space-y-0.5 text-base sm:text-lg lg:text-xl text-black min-w-[200px] left-1/2 -translate-x-1/2`}>
-                                <a href="#qa" className="block hover:bg-gray-100 px-3 py-2 rounded whitespace-nowrap">Quality Engineering</a>
-                                <a href="#data-quality" className="block hover:bg-gray-100 px-3 py-2 rounded whitespace-nowrap">Data Engineering</a>
-                                <a href="#ai-dataviz" className="block hover:bg-gray-100 px-3 py-2 rounded whitespace-nowrap">AI & Machine Learning</a>
-                            </div>
-                        </div>
-                        <a href="#testimonials" className="hover:text-blue-600 transition-colors duration-300 transform hover:scale-110">Testimonials</a>
-                    </div>
-                </div>
-            </nav>
+          <div className={`${menuVisible ? "flex" : "hidden"} absolute left-0 right-0 top-[67px] flex-col gap-1 border-b border-white/10 bg-[#071426] p-4 lg:static lg:flex lg:flex-row lg:items-center lg:gap-7 lg:border-0 lg:bg-transparent lg:p-0`}>
+            {navigation.map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={closeMenu}
+                className="rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-sky-300 lg:px-0 lg:py-1"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
 
-            {children}
+          <div className="hidden items-center gap-4 text-slate-300 lg:flex">
+            <a href="https://github.com/alisson-t-bucchi" target="_blank" rel="noreferrer" aria-label="GitHub" className="transition hover:text-sky-300"><Github size={16} /></a>
+            <a href="https://www.linkedin.com/in/alisson-tex-bucchi/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition hover:text-sky-300"><Linkedin size={16} /></a>
+            <a href="mailto:alisson.bucchi@outlook.com" aria-label="Email" className="transition hover:text-sky-300"><Mail size={16} /></a>
+            <a
+              href="https://issuu.com/alisson-tech-dev/docs/professional_skills_documents_alisson"
+              target="_blank"
+              rel="noreferrer"
+              className="ml-1 inline-flex items-center gap-2 rounded-md border border-sky-400/40 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-sky-300 hover:bg-sky-400/10"
+            >
+              Download Resume <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </div>
+      </nav>
 
-            <ScrollDinamicIndicator />
+      <main id="home" className="pt-[68px]">{children}</main>
 
-            <footer className="py-15 body-font">
-                <div className="px-5 py-5 mx-auto flex flex-col items-center justify-center">
-                    <a className="flex title-font font-medium items-center justify-center">
-                        <span className="ml-3 text-2xl">Let's work together!</span>
-                    </a>
-                    {/* <span className="mt-2 text-lg text-gray-700">Page visits: {counter}</span> */}
-                    <div className="flex justify-center mt-4 gap-x-4">
-                        <a href="https://www.linkedin.com/in/alisson-tex-bucchi/" target="_blank" rel="noopener noreferrer">
-                            <FontAwesomeIcon icon={faLinkedinIn} size="2x" className="hover:text-blue-400 transition-colors duration-300 transform hover:scale-110" />
-                        </a>
-                        <a href="https://github.com/alisson-t-bucchi" target="_blank" rel="noopener noreferrer">
-                            <FontAwesomeIcon icon={faGithub} size="2x" className="hover:text-black transition-colors duration-300 transform hover:scale-110" />
-                        </a>
-                        <a href="mailto:alisson.bucchi@outlook.com" target="_blank" rel="noopener noreferrer">
-                            <FontAwesomeIcon icon={faEnvelopeOpenText} size="2x" title="Contact Me!" className="hover:text-green-400 transition-colors duration-300 transform hover:scale-110" />
-                        </a>
-                    </div>
-                </div>
-                <p className="mt-6 text-sm text-gray-500 text-center">
-                    © 2026 Alisson Bucchi — Built with React & Tailwind
-                </p>
-            </footer>
-            <SpeedInsights />
-        </>
-    )
+      <footer className="border-t border-white/[0.08] bg-[#040c18]">
+        <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-4 px-5 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10 xl:px-12">
+          <a href="#home" className="flex items-center gap-3 text-slate-200">
+            <span className="text-2xl font-bold tracking-[-0.1em] text-sky-400">AB</span>
+            <span><strong>Alisson T. Bucchi</strong><br />Quality Engineering &amp; Data Engineering</span>
+          </a>
+          <div className="flex flex-wrap gap-5">
+            <a href="https://www.linkedin.com/in/alisson-tex-bucchi/" target="_blank" rel="noreferrer" className="hover:text-sky-300">LinkedIn</a>
+            <a href="https://github.com/alisson-t-bucchi" target="_blank" rel="noreferrer" className="hover:text-sky-300">GitHub</a>
+            <a href="mailto:alisson.bucchi@outlook.com" className="hover:text-sky-300">Email</a>
+            <a href="https://issuu.com/alisson-tech-dev/docs/professional_skills_documents_alisson" target="_blank" rel="noreferrer" className="hover:text-sky-300">Resume</a>
+          </div>
+          <p>© {new Date().getFullYear()} Alisson Bucchi. All rights reserved.</p>
+        </div>
+      </footer>
+      <SpeedInsights />
+    </div>
+  )
 }
-

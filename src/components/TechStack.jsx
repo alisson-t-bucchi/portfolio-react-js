@@ -17,7 +17,8 @@ import ScikitlearnIcon from "../assets/icons/scikitlearn-original.svg"
 import TensorflowIcon from "../assets/icons/tensorflow-original.svg"
 import RIcon from "../assets/icons/r-original.svg"
 import ApacheSparkIcon from "../assets/icons/apachespark-original-wordmark.svg"
-import GreatExpectationsIcon from "../assets/icons/gx-logo-dark.svg"
+import GreatExpectationsIcon from "../assets/icons/great-expectations-reference.png"
+import { Reveal, RevealItem } from "./Reveal"
 
 const techStack = [
   {
@@ -66,24 +67,22 @@ const techStack = [
 
 function TechItem({ icon, name }) {
   return (
-    <div className="flex flex-col items-center gap-2">
-      <img
-        src={icon}
-        alt={name}
-        className="w-10 h-10 object-contain opacity-90 hover:opacity-100 transition"
-      />
-      <span className="text-xs text-gray-300">{name}</span>
+    <div className="flex w-full flex-col items-center gap-2.5 text-center">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4776a8] p-1.5 shadow-sm">
+        <img src={icon} alt={name} className="h-8 w-8 object-contain transition-transform duration-200 hover:scale-105" />
+      </span>
+      <span className="text-center text-[11px] text-slate-300 xl:text-xs">{name}</span>
     </div>
   )
 }
 
 function TechSection({ title, description, items }) {
   return (
-    <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:scale-105">
-      <h4 className="text-lg font-semibold text-white mb-1">{title}</h4>
-      <p className="text-sm text-gray-400 mb-4">{description}</p>
+    <div className="rounded-2xl border border-sky-200/[0.13] bg-gradient-to-br from-[#142943] to-[#102139] p-5 text-center shadow-[0_8px_24px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(186,230,253,0.05)] transition hover:border-sky-300/35 xl:p-6">
+      <h3 className="text-sm font-semibold text-slate-100 xl:text-base">{title}</h3>
+      <p className="mb-5 mt-1.5 text-xs text-slate-400 xl:text-sm">{description}</p>
 
-      <div className="flex flex-wrap gap-6">
+      <div className="grid grid-cols-2 justify-items-center gap-x-3 gap-y-3">
         {items.map((item, index) => (
           <TechItem key={index} icon={item.icon} name={item.name} />
         ))}
@@ -94,23 +93,16 @@ function TechSection({ title, description, items }) {
 
 export default function TechStack() {
   return (
-    <section className="px-4 lg:px-12 py-12">
-      {/* Title */}
-      <div className="mb-10">
-        <h3 className="text-3xl font-bold text-white">
-          Technologies I Work With...
-        </h3>
-        {/* <p className="text-gray-400 mt-2">
-          A curated set of tools I use to build, test and analyze systems
-        </p> */}
-      </div>
-
-      {/* Grid */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {techStack.map((section, index) => (
-          <TechSection key={index} {...section} />
-        ))}
-      </div>
+    <section id="skills" className="scroll-mt-24 border-b border-white/[0.07]">
+      <Reveal className="mx-auto grid w-full max-w-[1800px] gap-6 px-5 py-9 sm:px-8 md:grid-cols-[260px_minmax(0,1fr)] md:gap-9 lg:px-10 lg:py-11 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-12 xl:px-12 xl:py-12">
+        <RevealItem>
+          <h2 className="text-2xl font-semibold leading-tight text-slate-100 xl:text-3xl">Technical <span className="text-sky-400">Expertise</span></h2>
+          <p className="mt-3 text-sm leading-6 text-slate-400 xl:text-base xl:leading-7">A comprehensive skill set across modern technologies.</p>
+        </RevealItem>
+        <RevealItem className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {techStack.map((section) => <TechSection key={section.title} {...section} />)}
+        </RevealItem>
+      </Reveal>
     </section>
   )
 }

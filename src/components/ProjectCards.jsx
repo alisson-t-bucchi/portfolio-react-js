@@ -409,5 +409,3 @@ export default function Cards() {
     </>
     )
 }
-
-export {qaProjects, iaProjects, fullStackProjects}
